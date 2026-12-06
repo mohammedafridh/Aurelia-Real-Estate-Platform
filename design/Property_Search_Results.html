@@ -1,0 +1,810 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Properties in Dubai — Aurelia Estates</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bae44ba4e87478b4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14213D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#23304D',
+        'primary-deep': '#0D1B36',
+        'secondary': '#F8F7F3',
+        'on-secondary': '#242424',
+        'accent': '#C6A66B',
+        'on-accent': '#14213D',
+        'accent-dark': '#745A27',
+        'accent-tint': '#FFEFD7',
+        'surface': '#FFFFFF',
+        'on-surface': '#242424',
+        'surface-ivory': '#F8F7F3',
+        'surface-muted': '#F2F1ED',
+        'text-charcoal': '#242424',
+        'text-muted': '#777777',
+        'text-subtle': '#5F5E5E',
+        'border-soft': '#EAEAEA',
+        'border-strong': '#C8C6C5',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '300ms',
+        'drawer-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .hero-panel-shadow {
+      box-shadow: 0 16px 40px -12px rgba(20, 33, 61, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-text-charcoal font-body antialiased flex flex-col">
+
+  <!-- Sticky Navigation Bar (Shell Parity) -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-border-soft">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
+      <a href="../homepage/DubaiRealEstateHomepage.html" class="flex items-center gap-3 group shrink-0">
+        <span class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center border border-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L4 21H7.5L12 10L16.5 21H20L12 2Z" fill="#C6A66B"></path>
+            <path d="M9.5 16.5H14.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-primary tracking-wide" data-design-text-token="title-md">AURELIA</span>
+          <span class="font-label text-label-sm uppercase text-text-subtle" data-design-text-token="label-sm">Dubai Estates</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-8">
+        <div class="relative group">
+          <button type="button" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary border-b-2 border-accent transition-colors duration-state-change py-2">
+            <span data-design-text-token="label-lg">Buy</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-text-subtle"></i>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full pt-2 w-56 z-50">
+            <div class="bg-surface border border-border-soft rounded-md p-2 flex flex-col gap-1 hero-panel-shadow">
+              <a href="#results-grid" class="px-3 py-2 rounded-sm font-body text-body-md text-text-charcoal hover:bg-surface-ivory hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Apartments for Sale</a>
+              <a href="#results-grid" class="px-3 py-2 rounded-sm font-body text-body-md text-text-charcoal hover:bg-surface-ivory hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Luxury Villas</a>
+              <a href="#results-grid" class="px-3 py-2 rounded-sm font-body text-body-md text-text-charcoal hover:bg-surface-ivory hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Penthouses</a>
+            </div>
+          </div>
+        </div>
+        <a href="#results-grid" class="font-label text-label-lg text-text-charcoal hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Rent</a>
+        <a href="../homepage/DubaiRealEstateHomepage.html#off-plan" class="font-label text-label-lg text-text-charcoal hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Off Plan</a>
+        <a href="#results-grid" class="font-label text-label-lg text-text-charcoal hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Commercial</a>
+        <a href="../homepage/DubaiRealEstateHomepage.html#popular-locations" class="font-label text-label-lg text-text-charcoal hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Explore Areas</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:relative sm:block">
+          <button id="lang-btn" type="button" aria-label="Select Language" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-border-soft bg-surface text-text-charcoal hover:border-border-strong font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="globe" class="w-4 h-4 text-text-subtle"></i>
+            <span id="lang-label" data-design-text-token="label-lg">EN</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-text-subtle"></i>
+          </button>
+          <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 w-32 bg-surface border border-border-soft rounded-md p-1.5 z-50 hero-panel-shadow">
+            <button type="button" data-lang="EN" class="lang-opt w-full text-left px-3 py-1.5 rounded-sm font-body text-body-md text-primary bg-surface-ivory">English</button>
+            <button type="button" data-lang="AR" class="lang-opt w-full text-left px-3 py-1.5 rounded-sm font-body text-body-md text-text-charcoal hover:bg-surface-ivory">العربية</button>
+            <button type="button" data-lang="FR" class="lang-opt w-full text-left px-3 py-1.5 rounded-sm font-body text-body-md text-text-charcoal hover:bg-surface-ivory">Français</button>
+          </div>
+        </div>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden md:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded border border-primary bg-surface text-primary font-label text-label-lg hover:bg-surface-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">List Your Property</span>
+        </button>
+
+        <button id="shortlist-trigger" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View shortlisted properties" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-border-soft text-primary hover:border-accent transition-colors duration-state-change">
+          <i data-lucide="heart" class="w-4 h-4"></i>
+          <span id="shortlist-count" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-accent text-on-accent font-label text-label-sm flex items-center justify-center tabular-nums">0</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Sign in or user profile" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-border-soft text-primary hover:border-primary transition-colors duration-state-change">
+          <i data-lucide="user" class="w-4 h-4"></i>
+        </button>
+
+        <button id="mobile-menu-open" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border-soft text-primary hover:bg-surface-ivory transition-colors duration-state-change">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="hidden fixed inset-0 z-50 lg:hidden">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-primary-deep/60"></div>
+    <aside class="fixed top-0 right-0 bottom-0 w-80 max-w-full bg-surface border-l border-border-soft p-6 pb-24 flex flex-col gap-6 overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-border-soft">
+        <span class="font-headline text-title-md text-primary" data-design-text-token="title-md">AURELIA ESTATES</span>
+        <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="w-9 h-9 rounded-full border border-border-soft flex items-center justify-center text-primary">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-4">
+        <a href="#results-grid" class="mobile-nav-link font-label text-label-lg text-primary py-1" data-design-text-token="label-lg">Buy</a>
+        <a href="#results-grid" class="mobile-nav-link font-label text-label-lg text-text-charcoal hover:text-primary py-1" data-design-text-token="label-lg">Rent</a>
+        <a href="../homepage/DubaiRealEstateHomepage.html#off-plan" class="mobile-nav-link font-label text-label-lg text-text-charcoal hover:text-primary py-1" data-design-text-token="label-lg">Off Plan</a>
+        <a href="#results-grid" class="mobile-nav-link font-label text-label-lg text-text-charcoal hover:text-primary py-1" data-design-text-token="label-lg">Commercial</a>
+        <a href="../homepage/DubaiRealEstateHomepage.html#popular-locations" class="mobile-nav-link font-label text-label-lg text-text-charcoal hover:text-primary py-1" data-design-text-token="label-lg">Explore Areas</a>
+      </nav>
+      <div class="pt-4 border-t border-border-soft flex flex-col gap-3 mt-auto">
+        <button type="button" class="w-full px-5 py-3 rounded border border-primary text-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">List Your Property</span>
+        </button>
+        <button type="button" class="w-full px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Sign In</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <main id="top" class="flex-1 bg-surface">
+
+    <!-- Search & Filter Header Band -->
+    <section class="bg-surface-ivory border-b border-border-soft py-10">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-6">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-md text-text-subtle">
+          <a href="../homepage/DubaiRealEstateHomepage.html" class="hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Home</a>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          <span class="text-primary" data-design-text-token="body-md">Properties in Dubai</span>
+        </nav>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <h1 id="page-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance" data-design-text-token="headline-lg">
+              Properties for Sale in Dubai
+            </h1>
+            <p class="font-body text-body-lg text-text-subtle text-pretty" data-design-text-token="body-lg">
+              Curated residential apartments, waterfront penthouses, and contemporary villas across Dubai&#39;s premier communities.
+            </p>
+          </div>
+          <div role="radiogroup" aria-label="Property Purpose" class="inline-flex p-1 rounded bg-surface border border-border-soft self-start">
+            <button type="button" data-purpose="Buy" class="purpose-tab px-5 py-2 rounded-sm bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Buy</span>
+            </button>
+            <button type="button" data-purpose="Rent" class="purpose-tab px-5 py-2 rounded-sm text-text-charcoal hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Rent</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Filter Controls -->
+        <div class="bg-surface border border-border-soft rounded-md p-4 lg:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+          <div class="lg:col-span-4">
+            <label for="filter-location" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm uppercase text-text-subtle" data-design-text-token="label-sm">Community</span>
+              <select id="filter-location" class="w-full px-3.5 py-2.5 rounded border border-border-soft bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="all">All Dubai Communities</option>
+                <option value="Downtown Dubai">Downtown Dubai</option>
+                <option value="Dubai Marina">Dubai Marina</option>
+                <option value="Palm Jumeirah">Palm Jumeirah</option>
+                <option value="Business Bay">Business Bay</option>
+                <option value="Dubai Hills Estate">Dubai Hills Estate</option>
+                <option value="Jumeirah Village Circle">Jumeirah Village Circle</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="filter-type" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm uppercase text-text-subtle" data-design-text-token="label-sm">Property Type</span>
+              <select id="filter-type" class="w-full px-3.5 py-2.5 rounded border border-border-soft bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="all">All Types</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Villa">Villa</option>
+                <option value="Townhouse">Townhouse</option>
+                <option value="Penthouse">Penthouse</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="filter-beds" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm uppercase text-text-subtle" data-design-text-token="label-sm">Bedrooms</span>
+              <select id="filter-beds" class="w-full px-3.5 py-2.5 rounded border border-border-soft bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="all">Any</option>
+                <option value="1">1 Bedroom</option>
+                <option value="2">2 Bedrooms</option>
+                <option value="3">3 Bedrooms</option>
+                <option value="4">4+ Bedrooms</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="filter-price" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm uppercase text-text-subtle" data-design-text-token="label-sm">Max Price</span>
+              <select id="filter-price" class="w-full px-3.5 py-2.5 rounded border border-border-soft bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none tabular-nums">
+                <option value="all">Any Price</option>
+                <option value="2500000">Up to AED 2.5M</option>
+                <option value="4000000">Up to AED 4M</option>
+                <option value="6000000">Up to AED 6M</option>
+                <option value="15000000">Up to AED 15M</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="lg:col-span-2">
+            <button id="reset-filters" type="button" class="w-full px-4 py-2.5 rounded border border-border-soft bg-surface-ivory text-primary font-label text-label-lg hover:border-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Reset Filters</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Toolbar & Listings Grid -->
+    <section id="results-grid" class="py-12 lg:py-16">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
+
+        <!-- Toolbar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border-soft">
+          <div class="flex flex-wrap items-center gap-3">
+            <p id="results-count" class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">
+              Showing 6 of 6 properties
+            </p>
+            <div id="active-chips" class="flex flex-wrap items-center gap-2"></div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label for="sort-select" class="sr-only">Sort properties</label>
+            <select id="sort-select" class="px-3.5 py-2 rounded border border-border-soft bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Property Listings Grid -->
+        <div id="listings-container" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+
+          <!-- Listing 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" data-location="Downtown Dubai" data-type="Apartment" data-beds="2" data-price="2450000" data-rent="AED 185,000 / yr" class="property-card group bg-surface border border-border-soft rounded-md overflow-hidden hover:border-border-strong transition-colors duration-card-hover flex flex-col h-full">
+            <div class="relative aspect-[4/3] bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtYqKrv2PbL32LEN79HTN08Ha-ZccctDIH38LyQbJ9wfZtgfaS438Q_kiDVyET880Ol-3_ZcvSjKA3oRMIVhx3MwD9HYcvqpNlhN_lsKY70gFh6dWojRsPhhwAOwUzZYzXvLMXPh5dXexQRpP5_HRvuez0EAcBC6lVvllSeK1IgWffqiDtltwX6INZV2RT47ihdCbK14Xdngc8R5pO4TQV2u3xrecniGnZyfMeg4r4Et79oRjBJ4W76H0nqA" alt="Luxury Apartment in Downtown Dubai living room" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover ease-card-hover" data-stitch-original-src="23fb97283ad6c13d===../../images/prop_downtown_apt.jpg">
+              <div class="absolute top-4 left-4 flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase" data-design-text-token="label-sm">Verified</span>
+                <span class="purpose-badge px-2.5 py-1 rounded-sm bg-surface text-primary font-label text-label-sm uppercase" data-design-text-token="label-sm">For Sale</span>
+              </div>
+              <button type="button" aria-label="Save Luxury Apartment in Downtown Dubai to shortlist" class="wishlist-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-surface text-primary flex items-center justify-center border border-border-soft hover:border-accent transition-colors duration-state-change">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-accent-dark" data-design-text-token="label-sm">Apartment</span>
+                <span class="font-body text-body-md text-text-subtle inline-flex items-center gap-1" data-design-text-token="body-md">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Downtown Dubai
+                </span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Luxury Apartment in Downtown Dubai</h2>
+              <p class="price-display font-title text-title-md text-primary tabular-nums" data-sale="AED 2,450,000" data-rent="AED 185,000 / yr" data-design-text-token="title-md">AED 2,450,000</p>
+              <div class="pt-3 border-t border-border-soft flex flex-wrap items-center justify-between gap-3 text-text-subtle">
+                <span class="font-body text-body-md inline-flex items-center gap-1.5" data-design-text-token="body-md"><i data-lucide="bed-double" class="w-4 h-4"></i> 2 Bedrooms</span>
+                <span class="font-body text-body-md inline-flex items-center gap-1.5" data-design-text-token="body-md"><i data-lucide="bath" class="w-4 h-4"></i> 2 Bathrooms</span>
+                <span class="font-body text-body-md inline-flex items-center gap-1.5 tabular-nums" data-design-text-token="body-md"><i data-lucide="maximize-2" class="w-4 h-4"></i> 1,250 sqft</span>
+              </div>
+              <button type="button" data-title="Luxury Apartment in Downtown Dubai" data-location="Downtown Dubai" data-price="AED 2,450,000" data-specs="2 Bedrooms • 2 Bathrooms • 1,250 sqft" class="view-details-btn mt-auto w-full px-4 py-2.5 rounded border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View Details</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Listing 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" data-location="Dubai Marina" data-type="Apartment" data-beds="3" data-price="3200000" data-rent="AED 240,000 / yr" class="property-card group bg-surface border border-border-soft rounded-md overflow-hidden hover:border-border-strong transition-colors duration-card-hover flex flex-col h-full">
+            <div class="relative aspect-[4/3] bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaQ_pcEyioIwZfavVENh02BfHrUT9X5iI6lwegrl5JUlHNk7EEc7oKzkGCn-x2hfcvp8eFQ2_WY0ELJG2-Xscofnu8WCNkitODnFwJIAo2eB9Q-otETdA-sZrqSbRiLp9rkUPCga2u7_XfsZUApRKdWv9gzYir135ZWgPzJjlW-CaGvNOD97n3xP4jIcB5pSgntPk5S0E3rKdRigCe8oJqAbxwEnTXxN_Bs49xqtjRgelLvXjdZ9MoCPDz4iinUes" alt="Waterfront Residence in Dubai Marina" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover ease-card-hover" data-stitch-original-src="d20c139966fb2b7b===../../images/prop_marina_waterfront.jpg">
+              <div class="absolute top-4 left-4 flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-accent text-on-accent font-label text-label-sm uppercase" data-design-text-token="label-sm">Featured</span>
+                <span class="purpose-badge px-2.5 py-1 rounded-sm bg-surface text-primary font-label text-label-sm uppercase" data-design-text-token="label-sm">For Sale</span>
+              </div>
+              <button type="button" aria-label="Save Waterfront Residence in Dubai Marina to shortlist" class="wishlist-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-surface text-primary flex items-center justify-center border border-border-soft hover:border-accent transition-colors duration-state-change">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-accent-dark" data-design-text-token="label-sm">Apartment</span>
+                <span class="font-body text-body-md text-text-subtle inline-flex items-center gap-1" data-design-text-token="body-md">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Dubai Marina
+                </span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Waterfront Residence in Dubai Marina</h2>
+              <p class="price-display font-title text-title-md text-primary tabular-nums" data-sale="AED 3,200,000" data-rent="AED 240,000 / yr" data-design-text-token="title-md">AED 3,200,000</p>
+              <div class="pt-3 border-t border-border-soft flex flex-wrap items-center justify-between gap-3 text-text-subtle">
+                <span class="font-body text-body-md inline-flex items-center gap-1.5" data-design-text-token="body-md"><i data-lucide="bed-double" class="w-4 h-4"></i> 3 Bedrooms</span>
+                <span class="font-body text-body-md inline-flex items-center gap-1.5" data-design-text-token="body-md"><i data-lucide="bath" class="w-4 h-4"></i> 3 Bathrooms</span>
+                <span class="font-body text-body-md inline-flex items-center gap-1.5 tabular-nums" data-design-text-token="body-md"><i data-lucide="maximize-2" class="w-4 h-4"></i> 1,680 sqft</span>
+              </div>
+              <button type="button" data-title="Waterfront Residence in Dubai Marina" data-location="Dubai Marina" data-price="AED 3,200,000" data-specs="3 Bedrooms • 3 Bathrooms • 1,680 sqft" class="view-details-btn mt-auto w-full px-4 py-2.5 rounded border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View Details</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Listing 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" data-location="Dubai Hills Estate" data-type="Villa" data-beds="4" data-price="5800000" data-rent="AED 420,000 / yr" class="property-card group bg-surface border border-border-soft rounded-md overflow-hidden hover:border-border-strong transition-colors duration-card-hover flex flex-col h-full">
+            <div class="relative aspect-[4/3] bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBoHLqK6OjPRgON9Ml4n-mBCU311tpuL3McuplNjzCGiSZtfNtdI67VCemk0ME0XhYqEG2doC00EJ5z2IiPEyXhnJtQ9To7_cCFwfCN16gmXi0XS2oi4U6Exi63Bv-SEHFg1R6Iejl4SVpzhZjpLh44se7Fjo3ZQHpckHevP79921cIazA-Qw4xA42k9le9n_k3wYHCpSj2AZrHSMtlkvPNjnGzZctvYEinrtu65JtXd5ydr3tc69UcjtQz" alt="Contemporary Villa in Dubai Hills Estate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover ease-card-hover" data-stitch-original-src="ddd20b2c9d830777===../../images/prop_hills_villa.jpg">
+              <div class="absolute top-4 left-4 flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase" data-design-text-token="label-sm">Verified</span>
+                <span class="purpose-badge px-2.5 py-1 rounded-sm bg-surface text-primary font-label text-label-sm uppercase" data-design-text-token="label-sm">For Sale</span>
+              </div>
+              <button type="button" aria-label="Save Contemporary Villa in Dubai Hills Estate to shortlist" class="wishlist-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-surface text-primary flex items-center justify-center border border-border-soft hover:border-accent transition-colors duration-state-change">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-accent-dark" data-design-text-token="label-sm">Villa</span>
+                <span class="font-body text-body-md text-text-subtle inline-flex items-center gap-1" data-design-text-token="body-md">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Dubai Hills Estate
+                </span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Contemporary Villa in Dubai Hills Estate</h2>
+              <p class="price-display font-title text-title-md text-primary tabular-nums" data-sale="AED 5,800,000" data-rent="AED 420,000 / yr" data-design-text-token="title-md">AED 5,800,000</p>
+              <div class="pt-3 border-t border-border-soft flex flex-wrap items-center justify-between gap-3 text-text-subtle">
+                <span class="font-body text-body-md inline-flex items-center gap-1.5" data-design-text-token="body-md"><i data-lucide="bed-double" class="w-4 h-4"></i> 4 Bedrooms</span>
+                <span class="font-body text-body-md inline-flex items-center gap-1.5" data-design-text-token="body-md"><i data-lucide="bath" class="w-4 h-4"></i> 5 Bathrooms</span>
+                <span class="font-body text-body-md inline-flex items-center gap-1.5 tabular-nums" data-design-text-token="body-md"><i data-lucide="maximize-2" class="w-4 h-4"></i> 3,200 sqft</span>
+              </div>
+              <button type="button" data-title="Contemporary Villa in Dubai Hills Estate" data-location="Dubai Hills Estate" data-price="AED 5,800,000" data-specs="4 Bedrooms • 5 Bathrooms • 3,200 sqft" class="view-details-btn mt-auto w-full px-4 py-2.5 rounded border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View Details</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Listing 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" data-location="Business Bay" data-type="Apartment" data-beds="1" data-price="1650000" data-rent="AED 125,000 / yr" class="property-card group bg-surface border border-border-soft rounded-md overflow-hidden hover:border-border-strong transition-colors duration-card-hover flex flex-col h-full">
+            <div class="relative aspect-[4/3] bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdEDGaZgF0oja_0qg53u1CHIvCfisgDrBrSVCu3lZyw0uT3JoJxu8ob99FX2Ogac6qxarTo3ZE_VJZ9D-yUyoYOLy-iM33E2RJkDHeg5qVCBIpX7LH40NUXIkfo_I-fiWo_AEIVyCTxeaaiyQqLUxMXDTZXx2Xnx_daeWklhYVBrY15we7McUdtCh0YLQ-2JiUxXNEgFiMzhmZ6TkUdWjTB-j9T_M85kAUCEwioszVtumq5fWuE3VnB1Q-5wFnHM4" alt="Elegant Apartment in Business Bay" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover ease-card-hover" data-stitch-original-src="d2757661f106f97e===../../images/prop_business_bay_apt.jpg">
+              <div class="absolute top-4 left-4 flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-accent text-on-accent font-label text-label-sm uppercase" data-design-text-token="label-sm">Featured</span>
+                <span class="purpose-badge px-2.5 py-1 rounded-sm bg-surface text-primary font-label text-label-sm uppercase" data-design-text-token="label-sm">For Sale</span>
+              </div>
+              <button type="button" aria-label="Save Elegant Apartment in Business Bay to shortlist" class="wishlist-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-surface text-primary flex items-center justify-center border border-border-soft hover:border-accent transition-colors duration-state-change">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-accent-dark" data-design-text-token="label-sm">Apartment</span>
+                <span class="font-body text-body-md text-text-subtle inline-flex items-center gap-1" data-design-text-token="body-md">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Business Bay
+                </span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Elegant Apartment in Business Bay</h2>
+              <p class="price-display font-title text-title-md text-primary tabular-nums" data-sale="AED 1,650,000" data-rent="AED 125,000 / yr" data-design-text-token="title-md">AED 1,650,000</p>
+              <div class="pt-3 border-t border-border-soft flex flex-wrap items-center justify-between gap-3 text-text-subtle">
+                <span class="font-body text-body-md inline-flex items-center gap-1.5" data-design-text-token="body-md"><i data-lucide="bed-double" class="w-4 h-4"></i> 1 Bedroom</span>
+                <span class="font-body text-body-md inline-flex items-center gap-1.5" data-design-text-token="body-md"><i data-lucide="bath" class="w-4 h-4"></i> 1 Bathroom</span>
+                <span class="font-body text-body-md inline-flex items-center gap-1.5 tabular-nums" data-design-text-token="body-md"><i data-lucide="maximize-2" class="w-4 h-4"></i> 850 sqft</span>
+              </div>
+              <button type="button" data-title="Elegant Apartment in Business Bay" data-location="Business Bay" data-price="AED 1,650,000" data-specs="1 Bedroom • 1 Bathroom • 850 sqft" class="view-details-btn mt-auto w-full px-4 py-2.5 rounded border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View Details</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Listing 5 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" data-location="Palm Jumeirah" data-type="Penthouse" data-beds="4" data-price="12400000" data-rent="AED 850,000 / yr" class="property-card group bg-surface border border-border-soft rounded-md overflow-hidden hover:border-border-strong transition-colors duration-card-hover flex flex-col h-full">
+            <div class="relative aspect-[4/3] bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWWZPaYX7k9ixoiqbBiV7vdaBZGw_VU7WqomuUvsjJIT4izqrGRnaPtjdaX4E6yxYa7aK6Ld4kRQyibEaDM135JZTBxhjvY9LcK1Hl9W5oT-VK3KN_StqEEIhlniqIHayOLSabg_1cuzlWfkH8Xm7N9ZNE3se9cuAYfwHGL1UjQjAdJLpIYuDN93CNOJfgg8PbSh7LYOrOJwidO3UCupN7LnjGpL0B4wXb0vAYdKR_BAmJh7ajqM16M-b5B3em" alt="Skyline Penthouse in Palm Jumeirah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover ease-card-hover" data-stitch-original-src="5e7c127a9583bc01===../../images/prop_palm_penthouse.jpg">
+              <div class="absolute top-4 left-4 flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase" data-design-text-token="label-sm">Verified</span>
+                <span class="purpose-badge px-2.5 py-1 rounded-sm bg-surface text-primary font-label text-label-sm uppercase" data-design-text-token="label-sm">For Sale</span>
+              </div>
+              <button type="button" aria-label="Save Skyline Penthouse in Palm Jumeirah to shortlist" class="wishlist-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-surface text-primary flex items-center justify-center border border-border-soft hover:border-accent transition-colors duration-state-change">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-accent-dark" data-design-text-token="label-sm">Penthouse</span>
+                <span class="font-body text-body-md text-text-subtle inline-flex items-center gap-1" data-design-text-token="body-md">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Palm Jumeirah
+                </span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Skyline Penthouse in Palm Jumeirah</h2>
+              <p class="price-display font-title text-title-md text-primary tabular-nums" data-sale="AED 12,400,000" data-rent="AED 850,000 / yr" data-design-text-token="title-md">AED 12,400,000</p>
+              <div class="pt-3 border-t border-border-soft flex flex-wrap items-center justify-between gap-3 text-text-subtle">
+                <span class="font-body text-body-md inline-flex items-center gap-1.5" data-design-text-token="body-md"><i data-lucide="bed-double" class="w-4 h-4"></i> 4 Bedrooms</span>
+                <span class="font-body text-body-md inline-flex items-center gap-1.5" data-design-text-token="body-md"><i data-lucide="bath" class="w-4 h-4"></i> 5 Bathrooms</span>
+                <span class="font-body text-body-md inline-flex items-center gap-1.5 tabular-nums" data-design-text-token="body-md"><i data-lucide="maximize-2" class="w-4 h-4"></i> 4,600 sqft</span>
+              </div>
+              <button type="button" data-title="Skyline Penthouse in Palm Jumeirah" data-location="Palm Jumeirah" data-price="AED 12,400,000" data-specs="4 Bedrooms • 5 Bathrooms • 4,600 sqft" class="view-details-btn mt-auto w-full px-4 py-2.5 rounded border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View Details</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Listing 6 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" data-location="Jumeirah Village Circle" data-type="Townhouse" data-beds="3" data-price="2150000" data-rent="AED 165,000 / yr" class="property-card group bg-surface border border-border-soft rounded-md overflow-hidden hover:border-border-strong transition-colors duration-card-hover flex flex-col h-full">
+            <div class="relative aspect-[4/3] bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAO_TIC1_dmRTuZyEFCLMqk95LNN4Gf0l89c8xreuch3DyPqkwzx2H3weqp_06B0Wbdg5vjVYBhgLKW1eg17PVuAnZYUtsms9frvFrIu1GN4PidBXwvljTSpgxj9m5PvjFtmatwiNr2yxIYyeZmx44KIzGTzpytSPBY-oZirqM7cFZHgcMUvnJNNisSOfMM4jLWzCIfTLOtC_axACx_vdnvB_XmpQ5_CuWF1P33op8g-5Vj6j8qyaiP3ZRddAU" alt="Modern Courtyard Townhouse in JVC" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover ease-card-hover" data-stitch-original-src="5abb77ac89b387ef===../../images/prop_jvc_townhouse.jpg">
+              <div class="absolute top-4 left-4 flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase" data-design-text-token="label-sm">Verified</span>
+                <span class="purpose-badge px-2.5 py-1 rounded-sm bg-surface text-primary font-label text-label-sm uppercase" data-design-text-token="label-sm">For Sale</span>
+              </div>
+              <button type="button" aria-label="Save Modern Courtyard Townhouse in JVC to shortlist" class="wishlist-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-surface text-primary flex items-center justify-center border border-border-soft hover:border-accent transition-colors duration-state-change">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-accent-dark" data-design-text-token="label-sm">Townhouse</span>
+                <span class="font-body text-body-md text-text-subtle inline-flex items-center gap-1" data-design-text-token="body-md">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Jumeirah Village Circle
+                </span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Modern Courtyard Townhouse in JVC</h2>
+              <p class="price-display font-title text-title-md text-primary tabular-nums" data-sale="AED 2,150,000" data-rent="AED 165,000 / yr" data-design-text-token="title-md">AED 2,150,000</p>
+              <div class="pt-3 border-t border-border-soft flex flex-wrap items-center justify-between gap-3 text-text-subtle">
+                <span class="font-body text-body-md inline-flex items-center gap-1.5" data-design-text-token="body-md"><i data-lucide="bed-double" class="w-4 h-4"></i> 3 Bedrooms</span>
+                <span class="font-body text-body-md inline-flex items-center gap-1.5" data-design-text-token="body-md"><i data-lucide="bath" class="w-4 h-4"></i> 4 Bathrooms</span>
+                <span class="font-body text-body-md inline-flex items-center gap-1.5 tabular-nums" data-design-text-token="body-md"><i data-lucide="maximize-2" class="w-4 h-4"></i> 2,350 sqft</span>
+              </div>
+              <button type="button" data-title="Modern Courtyard Townhouse in JVC" data-location="Jumeirah Village Circle" data-price="AED 2,150,000" data-specs="3 Bedrooms • 4 Bathrooms • 2,350 sqft" class="view-details-btn mt-auto w-full px-4 py-2.5 rounded border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View Details</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Empty Filter State -->
+        <div id="empty-state" class="hidden bg-surface-ivory border border-border-soft rounded-md p-12 text-center flex flex-col items-center gap-4">
+          <i data-lucide="search-x" class="w-10 h-10 text-text-subtle"></i>
+          <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">No matching properties found</h2>
+          <p class="font-body text-body-md text-text-subtle max-w-md" data-design-text-token="body-md">
+            Try broadening your community, bedroom, or budget filters to view more Dubai residences.
+          </p>
+          <button id="empty-reset-btn" type="button" class="px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Clear All Filters</span>
+          </button>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Results Pagination" class="pt-6 border-t border-border-soft flex items-center justify-between gap-4">
+          <button type="button" disabled class="inline-flex items-center gap-2 px-4 py-2 rounded border border-border-soft bg-surface-ivory text-text-subtle font-label text-label-lg cursor-not-allowed">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span data-design-text-token="label-lg">Previous</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" aria-current="page" class="w-10 h-10 rounded bg-primary text-on-primary font-label text-label-lg tabular-nums">1</button>
+            <button type="button" class="w-10 h-10 rounded border border-border-soft bg-surface text-primary hover:bg-surface-ivory font-label text-label-lg tabular-nums">2</button>
+            <button type="button" class="w-10 h-10 rounded border border-border-soft bg-surface text-primary hover:bg-surface-ivory font-label text-label-lg tabular-nums">3</button>
+          </div>
+          <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-border-soft bg-surface text-primary hover:border-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Next</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </nav>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (Shell Parity) -->
+  <footer class="bg-primary text-on-primary pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded bg-on-primary/10 border border-accent/40 flex items-center justify-center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L4 21H7.5L12 10L16.5 21H20L12 2Z" fill="#C6A66B"></path>
+                <path d="M9.5 16.5H14.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span class="font-headline text-title-md text-on-primary tracking-wide" data-design-text-token="title-md">AURELIA ESTATES</span>
+          </div>
+          <p class="font-body text-body-md text-on-primary/90 max-w-sm text-pretty" data-design-text-token="body-md">
+            A curated luxury real estate marketplace connecting discerning buyers, residents, and global investors with Dubai&#39;s finest homes.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#top" aria-label="Instagram" class="w-9 h-9 rounded-full border border-on-primary/30 flex items-center justify-center text-on-primary hover:border-accent hover:text-accent transition-colors duration-state-change">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#top" aria-label="LinkedIn" class="w-9 h-9 rounded-full border border-on-primary/30 flex items-center justify-center text-on-primary hover:border-accent hover:text-accent transition-colors duration-state-change">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+            </a>
+            <a href="#top" aria-label="YouTube" class="w-9 h-9 rounded-full border border-on-primary/30 flex items-center justify-center text-on-primary hover:border-accent hover:text-accent transition-colors duration-state-change">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <h3 class="font-label text-label-sm uppercase text-accent-tint" data-design-text-token="label-sm">Explore</h3>
+          <ul class="flex flex-col gap-2.5">
+            <li><a href="#results-grid" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">Buy Properties</a></li>
+            <li><a href="#results-grid" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">Rent Properties</a></li>
+            <li><a href="../homepage/DubaiRealEstateHomepage.html#off-plan" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">Off-Plan Projects</a></li>
+            <li><a href="#results-grid" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">Commercial Properties</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <h3 class="font-label text-label-sm uppercase text-accent-tint" data-design-text-token="label-sm">Popular Areas</h3>
+          <ul class="flex flex-col gap-2.5">
+            <li><a href="#results-grid" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">Downtown Dubai</a></li>
+            <li><a href="#results-grid" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">Dubai Marina</a></li>
+            <li><a href="#results-grid" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">Palm Jumeirah</a></li>
+            <li><a href="#results-grid" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">Business Bay</a></li>
+            <li><a href="#results-grid" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">Dubai Hills Estate</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <h3 class="font-label text-label-sm uppercase text-accent-tint" data-design-text-token="label-sm">Company</h3>
+          <ul class="flex flex-col gap-2.5">
+            <li><a href="#top" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">About Us</a></li>
+            <li><a href="#top" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">Contact Us</a></li>
+            <li><a href="#top" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">List Your Property</a></li>
+            <li><a href="#top" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">Privacy Policy</a></li>
+            <li><a href="#top" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">Terms and Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-on-primary/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-body text-body-md text-on-primary/90" data-design-text-token="body-md">
+          © 2026 Aurelia Estates Dubai. All rights reserved.
+        </p>
+        <div class="flex items-center gap-6">
+          <a href="#top" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">Privacy Policy</a>
+          <a href="#top" class="font-body text-body-md text-on-primary/90 hover:text-on-primary transition-colors duration-state-change" data-design-text-token="body-md">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Property Details Quick Modal -->
+  <div id="property-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="modal-backdrop" class="fixed inset-0 bg-primary-deep/65"></div>
+    <div class="relative z-10 bg-surface border border-border-soft rounded-lg max-w-lg w-full p-6 flex flex-col gap-4 hero-panel-shadow">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-location" class="font-label text-label-sm uppercase text-accent-dark" data-design-text-token="label-sm"></span>
+          <h3 id="modal-title" class="font-headline text-headline-md text-primary mt-1" data-design-text-token="headline-md"></h3>
+        </div>
+        <button id="modal-close" type="button" aria-label="Close property details" class="w-9 h-9 rounded-full border border-border-soft flex items-center justify-center text-primary hover:bg-surface-ivory">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p id="modal-price" class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md"></p>
+      <p id="modal-specs" class="font-body text-body-md text-text-subtle" data-design-text-token="body-md"></p>
+      <p class="font-body text-body-md text-text-charcoal" data-design-text-token="body-md">
+        Private viewings are available by appointment with our senior Dubai residential advisory team.
+      </p>
+      <div class="pt-2 flex items-center gap-3">
+        <button id="modal-inquire" type="button" class="flex-1 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Schedule Private Viewing</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      // Mobile drawer
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      document.getElementById('mobile-menu-open')?.addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+      document.getElementById('mobile-menu-close')?.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+      document.getElementById('mobile-drawer-backdrop')?.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+      });
+
+      // Language selector
+      const langBtn = document.getElementById('lang-btn');
+      const langMenu = document.getElementById('lang-menu');
+      const langLabel = document.getElementById('lang-label');
+      langBtn?.addEventListener('click', () => langMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.lang-opt').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          langLabel.textContent = opt.dataset.lang;
+          langMenu.classList.add('hidden');
+        });
+      });
+
+      // Buy / Rent toggle
+      const pageHeading = document.getElementById('page-heading');
+      document.querySelectorAll('.purpose-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const purpose = tab.dataset.purpose;
+          document.querySelectorAll('.purpose-tab').forEach((t) => {
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('text-text-charcoal');
+          });
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-text-charcoal');
+
+          pageHeading.textContent = purpose === 'Rent'
+            ? 'Properties for Rent in Dubai'
+            : 'Properties for Sale in Dubai';
+
+          document.querySelectorAll('.purpose-badge').forEach((b) => {
+            b.textContent = purpose === 'Rent' ? 'For Rent' : 'For Sale';
+          });
+          document.querySelectorAll('.price-display').forEach((p) => {
+            p.textContent = purpose === 'Rent' ? p.dataset.rent : p.dataset.sale;
+          });
+        });
+      });
+
+      // Filtering & Sorting
+      const locSel = document.getElementById('filter-location');
+      const typeSel = document.getElementById('filter-type');
+      const bedsSel = document.getElementById('filter-beds');
+      const priceSel = document.getElementById('filter-price');
+      const sortSel = document.getElementById('sort-select');
+      const container = document.getElementById('listings-container');
+      const cards = Array.from(document.querySelectorAll('.property-card'));
+      const countEl = document.getElementById('results-count');
+      const emptyEl = document.getElementById('empty-state');
+
+      function applyFilters() {
+        const loc = locSel.value;
+        const type = typeSel.value;
+        const beds = bedsSel.value;
+        const maxPrice = priceSel.value === 'all' ? Infinity : Number(priceSel.value);
+
+        let visible = 0;
+        cards.forEach((card) => {
+          const cLoc = card.dataset.location;
+          const cType = card.dataset.type;
+          const cBeds = Number(card.dataset.beds);
+          const cPrice = Number(card.dataset.price);
+
+          const matchLoc = loc === 'all' || cLoc === loc;
+          const matchType = type === 'all' || cType === type;
+          const matchBeds = beds === 'all' || (beds === '4' ? cBeds >= 4 : cBeds === Number(beds));
+          const matchPrice = cPrice <= maxPrice;
+
+          if (matchLoc && matchType && matchBeds && matchPrice) {
+            card.classList.remove('hidden');
+            visible += 1;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        countEl.textContent = `Showing ${visible} of ${cards.length} properties`;
+        emptyEl.classList.toggle('hidden', visible > 0);
+      }
+
+      [locSel, typeSel, bedsSel, priceSel].forEach((sel) => sel.addEventListener('change', applyFilters));
+
+      sortSel.addEventListener('change', () => {
+        const mode = sortSel.value;
+        const sorted = [...cards].sort((a, b) => {
+          const pa = Number(a.dataset.price);
+          const pb = Number(b.dataset.price);
+          if (mode === 'price-asc') return pa - pb;
+          if (mode === 'price-desc') return pb - pa;
+          return 0;
+        });
+        sorted.forEach((c) => container.appendChild(c));
+      });
+
+      function resetAll() {
+        locSel.value = 'all';
+        typeSel.value = 'all';
+        bedsSel.value = 'all';
+        priceSel.value = 'all';
+        sortSel.value = 'featured';
+        applyFilters();
+      }
+      document.getElementById('reset-filters')?.addEventListener('click', resetAll);
+      document.getElementById('empty-reset-btn')?.addEventListener('click', resetAll);
+
+      // Wishlist hearts
+      let shortlistCount = 0;
+      const countBadge = document.getElementById('shortlist-count');
+      document.querySelectorAll('.wishlist-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const saved = btn.dataset.saved === 'true';
+          btn.dataset.saved = saved ? 'false' : 'true';
+          shortlistCount += saved ? -1 : 1;
+          const svg = btn.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('fill', saved ? 'none' : '#C6A66B');
+            svg.setAttribute('stroke', saved ? 'currentColor' : '#C6A66B');
+          }
+          if (shortlistCount > 0) {
+            countBadge.textContent = String(shortlistCount);
+            countBadge.classList.remove('hidden');
+          } else {
+            countBadge.classList.add('hidden');
+          }
+        });
+      });
+
+      // Modal
+      const modal = document.getElementById('property-modal');
+      document.querySelectorAll('.view-details-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('modal-title').textContent = btn.dataset.title || '';
+          document.getElementById('modal-location').textContent = btn.dataset.location || '';
+          document.getElementById('modal-price').textContent = btn.dataset.price || '';
+          document.getElementById('modal-specs').textContent = btn.dataset.specs || '';
+          modal.classList.remove('hidden');
+        });
+      });
+      document.getElementById('modal-close')?.addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('modal-backdrop')?.addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('modal-inquire')?.addEventListener('click', () => modal.classList.add('hidden'));
+    });
+  </script>
+
+
+</body></html>

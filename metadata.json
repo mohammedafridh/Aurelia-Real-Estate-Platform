@@ -1,0 +1,6 @@
+{
+  "name": "Aurelia Estates — Luxury Dubai Real Estate",
+  "description": "A curated luxury real estate marketplace connecting discerning buyers, residents, and global investors with Dubai's finest residences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

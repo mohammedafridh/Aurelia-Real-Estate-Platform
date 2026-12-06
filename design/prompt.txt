@@ -1,0 +1,6 @@
+Build a fully responsive Dubai luxury real estate website using Next.js, TypeScript, and Tailwind CSS, based on the provided Stitch designs.
+Preserve the original UI design, including colors, typography, spacing, layouts, components, and responsive behavior.
+Use reusable React components, clean and maintainable code, Next.js App Router, and TypeScript.
+Implement functional navigation, property search UI, Buy/Rent toggle, location selection, property filters, property cards, and responsive mobile navigation.
+Use realistic sample Dubai property data with AED pricing. Keep the code organized and ready for future backend API integration.
+Do not unnecessarily change the original design. You can hotlink images from the html

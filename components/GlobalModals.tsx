@@ -48,7 +48,11 @@ export function GlobalModals() {
   const [signInEmail, setSignInEmail] = useState('');
   const [loading, setLoading] = useState(false)
 
-  const shortlistedProperties = PROPERTIES.filter((p) => shortlistIds.includes(p.id));
+  const shortlistedProperties = PROPERTIES.filter((p) =>
+    shortlistIds.some(
+      (item) => item.userId === user?.id && item.propertyId === p.id
+    )
+  );
 
   const router = useRouter()
 
@@ -102,15 +106,15 @@ export function GlobalModals() {
     }
   }
 
-   const logoutHandler = async () => {
-        try {
-            await logout()
-            toast.success('Logout Successful!')
-            router.refresh()
-        } catch (err) {
-            toast.error('Something went wrong!')
-        }
+  const logoutHandler = async () => {
+    try {
+      await logout()
+      toast.success('Logout Successful!')
+      router.refresh()
+    } catch (err) {
+      toast.error('Something went wrong!')
     }
+  }
 
   return (
     <>
@@ -411,7 +415,7 @@ export function GlobalModals() {
             {isAuthenticated ? (
               <div className="flex flex-col gap-4">
                 <p className="font-body text-body-md text-text-subtle">
-                  Your private shortlist ({shortlistIds.length} saved residences) is synced on this device.
+                  Your private shortlist ({shortlistedProperties.length} saved residences) is synced on this device.
                 </p>
                 <div className="flex items-center gap-3">
                   <button
@@ -449,7 +453,7 @@ export function GlobalModals() {
                       placeholder="client@example.com"
                       className="w-full px-3.5 py-2.5 rounded border border-border-soft bg-surface text-on-surface font-body text-body-md focus:border-primary focus:outline-none"
                     />
-                     <FieldError message={errors.email?.message as string} />
+                    <FieldError message={errors.email?.message as string} />
                   </label>
                   <label className="flex flex-col gap-1.5">
                     <span className="font-label text-label-sm uppercase text-text-subtle">
@@ -461,7 +465,7 @@ export function GlobalModals() {
                       placeholder="Password"
                       className="w-full px-3.5 py-2.5 rounded border border-border-soft bg-surface text-on-surface font-body text-body-md focus:border-primary focus:outline-none"
                     />
-                     <FieldError message={errors.password?.message as string} />
+                    <FieldError message={errors.password?.message as string} />
                   </label>
                   <button
                     type="submit"

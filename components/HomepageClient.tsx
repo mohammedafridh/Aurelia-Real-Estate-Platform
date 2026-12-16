@@ -35,6 +35,7 @@ import {
   type OffPlanProject,
   type PropertyPurpose,
 } from '@/lib/data';
+import { LoadingScreen } from '@/Helper/Loading';
 
 export function HomepageClient() {
   const router = useRouter();
@@ -44,6 +45,7 @@ export function HomepageClient() {
   const [purpose, setPurpose] = useState<PropertyPurpose>('Buy');
   const [locationQuery, setLocationQuery] = useState('');
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [propertyType, setPropertyType] = useState('');
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
@@ -71,6 +73,7 @@ export function HomepageClient() {
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setLoading(true)
     const params = new URLSearchParams();
     params.set('purpose', purpose);
     if (locationQuery.trim()) params.set('location', locationQuery.trim());
@@ -78,6 +81,7 @@ export function HomepageClient() {
     if (minPrice) params.set('minPrice', minPrice);
     if (maxPrice) params.set('maxPrice', maxPrice);
     if (beds) params.set('beds', beds);
+    setLoading(false)
     router.push(`/properties?${params.toString()}`);
   };
 
@@ -135,11 +139,10 @@ export function HomepageClient() {
                         setMinPrice('');
                         setMaxPrice('');
                       }}
-                      className={`px-5 py-2 rounded-sm font-label text-label-lg transition-colors duration-150 whitespace-nowrap ${
-                        purpose === 'Buy'
-                          ? 'bg-primary text-on-primary'
-                          : 'text-text-charcoal hover:text-primary'
-                      }`}
+                      className={`px-5 py-2 rounded-sm font-label text-label-lg transition-colors duration-150 whitespace-nowrap ${purpose === 'Buy'
+                        ? 'bg-primary text-on-primary'
+                        : 'text-text-charcoal hover:text-primary'
+                        }`}
                     >
                       Buy
                     </button>
@@ -152,11 +155,10 @@ export function HomepageClient() {
                         setMinPrice('');
                         setMaxPrice('');
                       }}
-                      className={`px-5 py-2 rounded-sm font-label text-label-lg transition-colors duration-150 whitespace-nowrap ${
-                        purpose === 'Rent'
-                          ? 'bg-primary text-on-primary'
-                          : 'text-text-charcoal hover:text-primary'
-                      }`}
+                      className={`px-5 py-2 rounded-sm font-label text-label-lg transition-colors duration-150 whitespace-nowrap ${purpose === 'Rent'
+                        ? 'bg-primary text-on-primary'
+                        : 'text-text-charcoal hover:text-primary'
+                        }`}
                     >
                       Rent
                     </button>
@@ -323,11 +325,12 @@ export function HomepageClient() {
                   <div className="lg:col-span-3">
                     <button
                       type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-150 whitespace-nowrap"
+                      className="w-full cursor-pointer inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-150 whitespace-nowrap"
                     >
                       <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span className='cursor-pointer'>{copy.searchBtn}</span>
                     </button>
+                    <LoadingScreen isLoading={loading} />
                   </div>
                 </div>
               </form>

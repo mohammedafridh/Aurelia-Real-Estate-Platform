@@ -6,6 +6,7 @@ import { Bath, BedDouble, Heart, MapPin, Maximize2 } from 'lucide-react';
 import { useAppState } from '@/components/AppStateProvider';
 import { SafeImage } from '@/components/SafeImage';
 import { formatAed, type Property, type PropertyPurpose } from '@/lib/data';
+import toast from 'react-hot-toast';
 
 interface PropertyCardProps {
   property: Property;
@@ -18,7 +19,7 @@ export function PropertyCard({
   purpose = 'Buy',
   headingAs = 'h3',
 }: PropertyCardProps) {
-  const { isShortlisted, toggleShortlist } = useAppState();
+  const { isShortlisted, toggleShortlist, isAuthenticated } = useAppState();
   const saved = isShortlisted(property.id);
 
   const HeadingTag = headingAs;
@@ -31,9 +32,16 @@ export function PropertyCard({
     property.bedrooms === 0
       ? 'Studio'
       : `${property.bedrooms} ${property.bedrooms === 1 ? 'Bedroom' : 'Bedrooms'}`;
-  const bathroomLabel = `${property.bathrooms} ${
-    property.bathrooms === 1 ? 'Bathroom' : 'Bathrooms'
-  }`;
+  const bathroomLabel = `${property.bathrooms} ${property.bathrooms === 1 ? 'Bathroom' : 'Bathrooms'
+    }`;
+
+  const shortListHandler = (id: String) => {
+    if (!isAuthenticated) {
+      toast.error('Sign in to Add to Cart!')
+      return
+    }
+    toggleShortlist(property.id)
+  }
 
   return (
     <article className="group bg-surface border border-border-soft rounded-md overflow-hidden hover:border-border-strong transition-colors duration-300 flex flex-col h-full">
@@ -50,11 +58,10 @@ export function PropertyCard({
         </Link>
         <div className="absolute top-4 left-4 flex items-center gap-2 pointer-events-none">
           <span
-            className={`px-2.5 py-1 rounded-sm font-label text-label-sm uppercase ${
-              property.badge === 'Featured'
+            className={`px-2.5 py-1 rounded-sm font-label text-label-sm uppercase ${property.badge === 'Featured'
                 ? 'bg-accent text-on-accent'
                 : 'bg-primary text-on-primary'
-            }`}
+              }`}
           >
             {property.badge}
           </span>
@@ -70,7 +77,7 @@ export function PropertyCard({
               : `Save ${property.title} to shortlist`
           }
           aria-pressed={saved}
-          onClick={() => toggleShortlist(property.id)}
+          onClick={() => shortListHandler(property.id)}
           className="absolute top-4 right-4 w-9 h-9 rounded-full bg-surface text-primary flex items-center justify-center border border-border-soft hover:border-accent transition-colors duration-150"
         >
           <Heart

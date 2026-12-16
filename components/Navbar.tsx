@@ -36,6 +36,10 @@ export function Navbar() {
   const copy = UI_COPY[language];
   const isListingsRoute = pathname?.startsWith('/properties');
 
+  const userShortlistCount = shortlistIds.filter(
+    (item) => item.userId === user?.id
+  ).length;
+
   useEffect(() => {
     const handleOutside = (event: MouseEvent) => {
       if (langRef.current && !langRef.current.contains(event.target as Node)) {
@@ -80,11 +84,10 @@ export function Navbar() {
                 type="button"
                 aria-expanded={buyMenuOpen}
                 onClick={() => setBuyMenuOpen((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 font-label text-label-lg transition-colors duration-150 py-2 whitespace-nowrap shrink-0 ${
-                  isListingsRoute
+                className={`inline-flex items-center gap-1.5 font-label text-label-lg transition-colors duration-150 py-2 whitespace-nowrap shrink-0 ${isListingsRoute
                     ? 'text-primary border-b-2 border-accent'
                     : 'text-text-charcoal hover:text-primary'
-                }`}
+                  }`}
               >
                 <span className='cursor-pointer'>{copy.navBuy}</span>
                 <ChevronDown className="w-4 h-4 text-text-subtle" aria-hidden="true" />
@@ -142,13 +145,13 @@ export function Navbar() {
             >
               {copy.navExplore}
             </Link>
-             <Link
-                href="/ask-ai"
-                onClick={() => setMobileOpen(false)}
-                className="font-label flex items-center gap-1 text-label-lg text-text-charcoal hover:text-primary py-1"
-              >
-                Ask AI  <Sparkles className="w-3.5 h-3.5 text-accent" />
-              </Link>
+            <Link
+              href="/ask-ai"
+              onClick={() => setMobileOpen(false)}
+              className="font-label flex items-center gap-1 text-label-lg text-text-charcoal hover:text-primary py-1"
+            >
+              Ask AI  <Sparkles className="w-3.5 h-3.5 text-accent" />
+            </Link>
           </nav>
 
           {/* Right: Language, CTA, Shortlist, Profile & Mobile Toggle */}
@@ -175,11 +178,10 @@ export function Navbar() {
                         setLanguage(lang.code);
                         setLangOpen(false);
                       }}
-                      className={`w-full cursor-pointer text-left px-3 py-1.5 rounded-sm font-body text-body-md transition-colors ${
-                        language === lang.code
+                      className={`w-full cursor-pointer text-left px-3 py-1.5 rounded-sm font-body text-body-md transition-colors ${language === lang.code
                           ? 'text-primary bg-surface-ivory font-medium'
                           : 'text-text-charcoal hover:bg-surface-ivory'
-                      }`}
+                        }`}
                     >
                       {lang.label}
                     </button>
@@ -203,9 +205,9 @@ export function Navbar() {
               className="relative cursor-pointer inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-border-soft text-primary hover:border-accent transition-colors duration-150 shrink-0"
             >
               <Heart className="w-4 h-4" aria-hidden="true" />
-              {shortlistIds.length > 0 && (
+              {userShortlistCount > 0 && (
                 <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-accent text-on-accent font-label text-label-sm flex items-center justify-center tabular-nums">
-                  {shortlistIds.length}
+                  {userShortlistCount}
                 </span>
               )}
             </button>
@@ -308,11 +310,10 @@ export function Navbar() {
                   key={lang.code}
                   type="button"
                   onClick={() => setLanguage(lang.code)}
-                  className={`flex-1 py-2 rounded text-center font-label text-label-sm ${
-                    language === lang.code
+                  className={`flex-1 py-2 rounded text-center font-label text-label-sm ${language === lang.code
                       ? 'bg-primary text-on-primary'
                       : 'bg-surface-ivory text-text-charcoal border border-border-soft'
-                  }`}
+                    }`}
                 >
                   {lang.code}
                 </button>

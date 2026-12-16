@@ -5,13 +5,18 @@ import type { LanguageCode } from '@/lib/data';
 import { LoadingScreen } from '@/Helper/Loading';
 
 interface User {
-    id: number,
-    email: string,
-    name: string
+  id: number,
+  email: string,
+  name: string
+}
+
+interface shortlistItem {
+  userId: number;
+  propertyId: string
 }
 
 interface AppStateContextValue {
-  shortlistIds: string[];
+  shortlistIds: shortlistItem[];
   toggleShortlist: (id: string) => void;
   isShortlisted: (id: string) => boolean;
   language: LanguageCode;
@@ -24,10 +29,10 @@ interface AppStateContextValue {
   setSignInOpen: (open: boolean) => void;
   contactOpen: boolean;
   setContactOpen: (open: boolean) => void;
-  user:User|null;
+  user: User | null;
   logout: () => Promise<void>;
   isAuthenticated: boolean;
-  loading:boolean;
+  loading: boolean;
   refreshUser: () => Promise<void>
 }
 
@@ -35,12 +40,12 @@ const AppStateContext = createContext<AppStateContextValue | null>(null);
 
 const SHORTLIST_STORAGE_KEY = 'aurelia_shortlist_ids_v1';
 const SHORTLIST_EVENT = 'aurelia-shortlist-change';
-const EMPTY_SHORTLIST: string[] = [];
+const EMPTY_SHORTLIST: shortlistItem[] = [];
 
 let cachedRaw: string | null = null;
-let cachedParsed: string[] = EMPTY_SHORTLIST;
+let cachedParsed: shortlistItem[] = EMPTY_SHORTLIST;
 
-function readShortlistSnapshot(): string[] {
+function readShortlistSnapshot(): shortlistItem[] {
   if (typeof window === 'undefined') return EMPTY_SHORTLIST;
   try {
     const raw = window.localStorage.getItem(SHORTLIST_STORAGE_KEY);
@@ -52,7 +57,8 @@ function readShortlistSnapshot(): string[] {
     }
     const parsed = JSON.parse(raw);
     cachedParsed = Array.isArray(parsed)
-      ? parsed.filter((item): item is string => typeof item === 'string')
+      ? parsed.filter((item): item is shortlistItem => typeof item.userId === 'number' &&
+        typeof item.propertyId === 'string')
       : EMPTY_SHORTLIST;
     return cachedParsed;
   } catch {
@@ -69,7 +75,7 @@ function subscribeShortlist(callback: () => void) {
   };
 }
 
-function getServerShortlistSnapshot(): string[] {
+function getServerShortlistSnapshot(): shortlistItem[] {
   return EMPTY_SHORTLIST;
 }
 
@@ -86,70 +92,86 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [signInOpen, setSignInOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null)
-    const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(true)
 
-    const refreshUser = useCallback(async () => {
-        try {
-            setLoading(true)
-            const response = await fetch('/api/auth/me', {
-                method: 'GET',
-                credentials: 'same-origin',
-                cache: 'no-store',
-            });
+  const refreshUser = useCallback(async () => {
+    try {
+      setLoading(true)
+      const response = await fetch('/api/auth/me', {
+        method: 'GET',
+        credentials: 'same-origin',
+        cache: 'no-store',
+      });
 
-            const data = await response.json();
+      const data = await response.json();
 
-            if (!response.ok) {
-                setUser(null);
-                return;
-            }
+      if (!response.ok) {
+        setUser(null);
+        return;
+      }
 
-            setUser(data.user);
-        } catch (error) {
-            setUser(null)
-        } finally {
-            setLoading(false)
-        }
-    }, [])
+      setUser(data.user);
+    } catch (error) {
+      setUser(null)
+    } finally {
+      setLoading(false)
+    }
+  }, [])
 
-    // logout user
-    const logout = async () => {
-        try {
-            const response = await fetch('/api/auth/logout', {
-                method: 'POST',
-                credentials: 'same-origin',
-            });
+  // logout user
+  const logout = async () => {
+    try {
+      const response = await fetch('/api/auth/logout', {
+        method: 'POST',
+        credentials: 'same-origin',
+      });
 
-            if (!response.ok) {
-                throw new Error('Logout failed');
-            }
+      if (!response.ok) {
+        throw new Error('Logout failed');
+      }
 
-        } finally {
-            setUser(null);
-        }
-    };
+    } finally {
+      setUser(null);
+    }
+  };
 
-    useEffect(() => {
-        refreshUser()
-    }, [refreshUser])
+  useEffect(() => {
+    refreshUser()
+  }, [refreshUser])
 
   const toggleShortlist = (id: string) => {
+    if (!user) return
     const current = readShortlistSnapshot();
-    const next = current.includes(id)
-      ? current.filter((item) => item !== id)
-      : [...current, id];
+
+    const exists = current.some((item) => item.userId === user.id && item.propertyId === id)
+
+    const next = exists
+      ? current.filter(
+        (item) => !(item.userId === user.id && item.propertyId === id)
+      )
+      : [...current, { userId: user.id, propertyId: id }];
+
     try {
       const serialized = JSON.stringify(next);
+
       window.localStorage.setItem(SHORTLIST_STORAGE_KEY, serialized);
+
       cachedRaw = serialized;
       cachedParsed = next;
+
       window.dispatchEvent(new Event(SHORTLIST_EVENT));
     } catch {
       // Ignore storage write errors
     }
   };
 
-  const isShortlisted = (id: string) => shortlistIds.includes(id);
+const isShortlisted = (id: string) => {
+  if (!user) return false;
+
+  return shortlistIds.some(
+    (item) => item.userId === user.id && item.propertyId === id
+  );
+};
 
   return (
     <AppStateContext.Provider
@@ -169,13 +191,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setContactOpen,
         user,
         loading,
-        isAuthenticated:!!user,
+        isAuthenticated: !!user,
         refreshUser,
         logout
       }}
     >
       {children}
-      <LoadingScreen isLoading={loading}/>
+      <LoadingScreen isLoading={loading} />
     </AppStateContext.Provider>
   );
 }

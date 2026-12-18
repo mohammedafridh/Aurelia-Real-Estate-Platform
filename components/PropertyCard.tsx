@@ -37,7 +37,7 @@ export function PropertyCard({
 
   const shortListHandler = (id: String) => {
     if (!isAuthenticated) {
-      toast.error('Sign in to Add to Cart!')
+      toast.error('Sign in to Add to Favourites!')
       return
     }
     toggleShortlist(property.id)

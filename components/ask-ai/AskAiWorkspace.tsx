@@ -429,7 +429,7 @@ export default function AskAiWorkspace({ initialQuery }: AskAiWorkspaceProps) {
   const headerTitle =
     viewState === "welcome"
       ? "New Conversation"
-      : activeConversation?.title ?? "Property Purchase Costs";
+      : activeConversation?.title ?? "New Conversation";
 
   const lastUserMessage = activeConversation?.messages
     .filter((m) => m.role === "user")
@@ -448,10 +448,10 @@ export default function AskAiWorkspace({ initialQuery }: AskAiWorkspaceProps) {
             </span>
           </div>
           <h1 className="font-headline text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] tracking-[-0.3px] font-semibold text-primary text-balance">
-            Your Intelligent Guide to UAE Real Estate
+            Ask About AURELIA Properties
           </h1>
           <p className="text-sm leading-[22px] text-text-subtle text-pretty max-w-2xl">
-            From understanding property ownership to exploring investment opportunities, get clear answers to your UAE real estate questions.
+            Get quick answers about our listings, off-plan projects, communities and buying guides.
           </p>
         </div>
 
@@ -479,8 +479,8 @@ export default function AskAiWorkspace({ initialQuery }: AskAiWorkspaceProps) {
                 disabled={isGenerating}
                 onClick={() => setViewState(tab.id)}
                 className={`px-3 py-1.5 rounded-sm text-xs leading-4 tracking-[0.5px] font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 ${isSelected
-                    ? "bg-primary text-on-primary"
-                    : "text-text-charcoal hover:text-primary"
+                  ? "bg-primary text-on-primary"
+                  : "text-text-charcoal hover:text-primary"
                   }`}
               >
                 {tab.label}
@@ -542,7 +542,7 @@ export default function AskAiWorkspace({ initialQuery }: AskAiWorkspaceProps) {
                   </span>
                 </div>
                 <span className="text-xs sm:text-sm text-text-subtle truncate">
-                  Your UAE Real Estate Assistant
+                  Your AURELIA Property Assistant
                 </span>
               </div>
             </div>

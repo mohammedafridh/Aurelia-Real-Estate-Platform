@@ -296,7 +296,7 @@ export function Navbar() {
                 {copy.navExplore}
               </Link>
               <Link
-                href="/#popular-locations"
+                href="/ask-ai"
                 onClick={() => setMobileOpen(false)}
                 className="font-label text-label-lg flex items-center gap-1 text-text-charcoal hover:text-primary py-1"
               >

@@ -91,7 +91,7 @@ export default function ChatSidebar({
         <div className="mt-auto pt-4 border-t border-border-soft flex items-start gap-2.5 px-1">
           <ShieldCheck className="w-4 h-4 text-accent-dark shrink-0 mt-0.5" />
           <p className="text-xs leading-relaxed text-text-subtle text-pretty">
-            Grounded in UAE real estate frameworks and official guidelines.
+            Answers based on AURELIA listings and property guides.
           </p>
         </div>
       </aside>
@@ -140,7 +140,7 @@ export default function ChatSidebar({
             <div className="mt-auto pt-4 border-t border-border-soft flex items-start gap-2.5 px-1">
               <ShieldCheck className="w-4 h-4 text-accent-dark shrink-0 mt-0.5" />
               <p className="text-xs leading-relaxed text-text-subtle text-pretty">
-                Grounded in UAE real estate frameworks and official guidelines.
+                Answers based on AURELIA listings and property guides.
               </p>
             </div>
           </aside>

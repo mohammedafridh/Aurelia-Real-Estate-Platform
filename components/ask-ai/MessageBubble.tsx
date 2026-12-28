@@ -284,7 +284,7 @@ export default function MessageBubble({
                 </button>
               </div>
 
-              <button
+              {/* <button
                 type="button"
                 onClick={() => setSourcesOpen((prev) => !prev)}
                 aria-expanded={sourcesOpen}
@@ -297,11 +297,11 @@ export default function MessageBubble({
                     sourcesOpen ? "rotate-180" : ""
                   }`}
                 />
-              </button>
+              </button> */}
             </div>
 
             {/* Expandable Sources & References */}
-            {sourcesOpen && (
+            {/* {sourcesOpen && (
               <div className="pt-1 flex flex-wrap items-center gap-2">
                 {sources.map((src, idx) => {
                   const IconComponent =
@@ -332,7 +332,7 @@ export default function MessageBubble({
                   );
                 })}
               </div>
-            )}
+            )} */}
           </>
         )}
       </div>

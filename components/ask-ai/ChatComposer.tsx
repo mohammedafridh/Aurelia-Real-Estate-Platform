@@ -41,7 +41,7 @@ export default function ChatComposer({
       >
         <div className="border border-border-soft rounded-md bg-surface focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-colors duration-150 p-3 flex flex-col gap-2">
           <label htmlFor="chat-input" className="sr-only">
-            Ask anything about UAE real estate
+            Ask about AURELIA properties
           </label>
           <textarea
             id="chat-input"
@@ -50,7 +50,7 @@ export default function ChatComposer({
             onChange={(e) => onChange(e.target.value)}
             onKeyDown={handleKeyDown}
             disabled={disabled}
-            placeholder="Ask anything about UAE real estate..."
+            placeholder="Ask about our properties, prices or communities..."
             className="w-full resize-none border-0 bg-transparent p-0 text-on-surface text-sm leading-[22px] placeholder:text-text-subtle focus:ring-0 focus:outline-none disabled:opacity-60"
           />
           <div className="flex items-center justify-between gap-3 pt-1">
@@ -69,7 +69,7 @@ export default function ChatComposer({
           </div>
         </div>
         <p className="text-xs text-text-subtle text-center">
-          AI responses are informational and should be verified against official sources.
+          AI answers can be wrong. Please confirm prices and availability with an advisor.
         </p>
       </form>
     </div>

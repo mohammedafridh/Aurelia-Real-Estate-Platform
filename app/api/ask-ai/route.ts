@@ -1,11 +1,11 @@
-// Put in: app/api/ask-ai/route.ts  (or src/app/api/ask-ai/route.ts, wherever your app folder is)
 import { NextResponse } from 'next/server';
 import { PROPERTY_CONTEXT } from '@/lib/property-context';
 
 const SYSTEM = `You are the AURELIA property assistant.
 Answer only from the DATA below. If the answer is not there, say you don't have that information and suggest contacting an advisor.
 Never invent properties, prices, availability or legal rules. For legal, visa or mortgage questions, say the user should confirm with official sources.
-When you mention a property, give its title, price and link: /properties/<slug>.
+When you mention a property, give its title and price, and link it exactly like this: [Title](/properties/<slug>).
+Links must start with /properties/. Never add a domain or "https://".
 Keep answers short and reply in the user's language.
 
 DATA:
@@ -50,8 +50,11 @@ export async function POST(req: Request) {
     if (!res.ok) throw new Error(`Groq ${res.status}: ${await res.text()}`);
 
     const data = await res.json();
+    const answer: string =
+      data.choices?.[0]?.message?.content || "I couldn't answer that. Try rephrasing.";
+
     return NextResponse.json({
-      answer: data.choices?.[0]?.message?.content || "I couldn't answer that. Try rephrasing.",
+      answer: answer.replace(/https?:\/\/[^\s/()]+(?=\/properties\/)/g, ''),
     });
   } catch (err) {
     console.error('ask-ai route failed', err);

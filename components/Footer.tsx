@@ -190,11 +190,6 @@ export function Footer() {
           <p className="font-body text-body-md text-on-primary/90">
             © 2026 Aurelia Estates Dubai. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            <span className="font-body text-body-md text-on-primary/90">
-              DIFC Gate Village · RERA ORN 29481
-            </span>
-          </div>
         </div>
       </div>
     </footer>

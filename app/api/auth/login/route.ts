@@ -54,8 +54,8 @@ export async function POST(req:NextRequest){
             secret,
             {
                 expiresIn: "1h",
-                issuer: "sri-lanka-travel-app",
-                audience: "sri-lanka-travel-users",
+                issuer: "aurelia-real-estate",
+                audience: "uae-users",
             }
         );
 

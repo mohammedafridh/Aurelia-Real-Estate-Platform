@@ -57,7 +57,6 @@ export async function POST(req: Request) {
       answer: answer.replace(/https?:\/\/[^\s/()]+(?=\/properties\/)/g, ''),
     });
   } catch (err) {
-    console.error('ask-ai route failed', err);
     return NextResponse.json({ error: 'The assistant is unavailable. Try again shortly.' }, { status: 500 });
   }
 }

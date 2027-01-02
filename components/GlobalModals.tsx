@@ -92,14 +92,12 @@ export function GlobalModals() {
         return;
       }
 
-      console.log('result', result)
       reset(initialValues);
       setSignInOpen(false)
       await refreshUser();
       toast.success('Login successful!');
       setLoading(false)
     } catch (error) {
-      console.error('Login error:', error);
       toast.error('Something went wrong!');
     } finally {
       setLoading(false);

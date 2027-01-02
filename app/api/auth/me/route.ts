@@ -13,9 +13,6 @@ export async function GET(req: NextRequest) {
         const cookieStore = await cookies()
         const token = cookieStore.get("auth_token")?.value
 
-        console.log('cookieStore', cookieStore)
-        console.log('token', token)
-
         if (!token) {
             return NextResponse.json(
                 {
@@ -33,8 +30,8 @@ export async function GET(req: NextRequest) {
         }
 
         const decoded = jwt.verify(token, secret, {
-            issuer: "sri-lanka-travel-app",
-            audience: "sri-lanka-travel-users",
+            issuer: "aurelia-real-estate",
+            audience: "uae-users",
         })
 
         if (
